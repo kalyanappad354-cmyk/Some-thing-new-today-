@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Radha ❤️ — Happy Best Friends Day</title>
+  <meta name="description" content="A premium Best Friends Day tribute from Sumith to Radha. A special place on the internet built with love."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --pink: #ff6b9d;
+      --pink-light: #ffb3d0;
+      --pink-deep: #e91e8c;
+      --purple: #9b59b6;
+      --purple-light: #c39bd3;
+      --purple-deep: #6c3483;
+      --gold: #f1c40f;
+      --gold-light: #f9e79f;
+      --white: #ffffff;
+      --cream: #fff5f8;
+      --dark: #1a0a1e;
+      --glass: rgba(255,255,255,0.12);
+      --glass-border: rgba(255,255,255,0.25);
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0118;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===== LOADING SCREEN ===== */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #1a0030 0%, #2d0050 50%, #1a0030 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-heart {
+      font-size: 4rem;
+      animation: loaderPulse 1s ease-in-out infinite;
+      margin-bottom: 1.5rem;
+    }
+    @keyframes loaderPulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+    .loader-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--pink-light);
+      margin-bottom: 2rem;
+    }
+    .loader-bar-wrap {
+      width: 200px; height: 4px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 9999px; overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--gold));
+      border-radius: 9999px;
+      animation: loadFill 2.5s ease-out forwards;
+    }
+    @keyframes loadFill { to { width: 100%; } }
+
+    /* ===== PARTICLES CANVAS ===== */
+    #particles-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ===== MUSIC TOGGLE ===== */
+    #music-btn {
+      position: fixed; top: 1.2rem; right: 1.2rem; z-index: 1000;
+      background: var(--glass); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      color: #fff; font-size: 1.3rem;
+      width: 46px; height: 46px;
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255,107,157,0.3);
+    }
+    #music-btn:hover { transform: scale(1.15); background: rgba(255,107,157,0.3); }
+
+    /* ===== NAV DOTS ===== */
+    #nav-dots {
+      position: fixed; right: 1.2rem; top: 50%;
+      transform: translateY(-50%); z-index: 1000;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .dot.active { background: var(--pink); transform: scale(1.4); box-shadow: 0 0 10px var(--pink); }
+
+    /* ===== SECTIONS ===== */
+    .page {
+      min-height: 100vh;
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    /* ===== SECTION BACKGROUNDS ===== */
+    #page1 { background: radial-gradient(ellipse at 30% 40%, #3d0060 0%, #0d0118 60%), radial-gradient(ellipse at 80% 70%, #1a0040 0%, transparent 50%); }
+    #page2 { background: radial-gradient(ellipse at 70% 30%, #1a003a 0%, #0d0118 60%); }
+    #page3 { background: radial-gradient(ellipse at 20% 60%, #1f0040 0%, #0d0118 60%); }
+    #page4 { background: radial-gradient(ellipse at 60% 20%, #230040 0%, #0d0118 60%); }
+    #page5 { background: radial-gradient(ellipse at 40% 80%, #160030 0%, #0d0118 60%); }
+    #page6 { background: radial-gradient(ellipse at 80% 40%, #1a0028 0%, #0d0118 60%); }
+    #page7 { background: radial-gradient(ellipse at 10% 50%, #020020 0%, #0d0118 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='200' cy='200' r='180' fill='none' stroke='rgba(155,89,182,0.15)' stroke-width='1'/%3E%3C/svg%3E"); }
+    #page8 { background: radial-gradient(ellipse at 50% 30%, #200040 0%, #0d0118 60%); }
+    #page9 { background: radial-gradient(ellipse at 30% 70%, #1a0030 0%, #0d0118 60%); }
+    #page10 { background: radial-gradient(ellipse at 50% 50%, #1a0028 0%, #0d0118 70%); }
+
+    /* ===== GLASS CARD ===== */
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--pink-light);
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== ANIMATE ON SCROLL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       PAGE 1 — WELCOME
+    ========================================================= */
+    #page1 { text-align: center; }
+    .stars-bg {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+    .float-hearts {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .fheart {
+      position: absolute;
+      font-size: var(--fs, 1.5rem);
+      animation: floatUp var(--dur, 8s) ease-in infinite var(--delay, 0s);
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(100vh) scale(0.5); }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-20vh) scale(1.2); }
+    }
+    .p1-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255,107,157,0.25), rgba(155,89,182,0.25));
+      border: 1px solid rgba(255,107,157,0.4);
+      color: var(--pink-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 9999px;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(10px);
+    }
+    #page1 h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 20%, var(--pink-light) 50%, var(--gold-light) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+    .p1-sub {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: rgba(255,255,255,0.72);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+    .enter-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 1rem 2.8rem;
+      background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+      border: none; border-radius: 9999px;
+      color: #fff; font-size: 1rem; font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(233,30,140,0.5), 0 0 60px rgba(233,30,140,0.2);
+      animation: glowPulse 2s ease-in-out infinite;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+    }
+    .enter-btn:hover { transform: scale(1.07); }
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 30px rgba(233,30,140,0.5), 0 0 60px rgba(233,30,140,0.2); }
+      50% { box-shadow: 0 0 50px rgba(233,30,140,0.8), 0 0 100px rgba(233,30,140,0.4); }
+    }
+    .p1-tagline {
+      margin-top: 3rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* =========================================================
+       PAGE 2 — OUR STORY
+    ========================================================= */
+    #page2 { padding: 4rem 2rem; }
+    .story-container {
+      max-width: 780px; width: 100%;
+    }
+    .story-header { text-align: center; margin-bottom: 3rem; }
+    .story-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      background: linear-gradient(135deg, var(--pink-light), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--pink), var(--purple), var(--gold));
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -2.35rem; top: 0.4rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      box-shadow: 0 0 12px rgba(255,107,157,0.7);
+      border: 2px solid #fff;
+    }
+    .tl-icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--pink-light);
+      margin-bottom: 0.4rem;
+    }
+    .tl-text {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       PAGE 3 — MEMORY VAULT
+    ========================================================= */
+    #page3 { padding: 4rem 2rem; }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--pink-light), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-sub {
+      text-align: center;
+      font-family: 'Crimson Text', serif;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 3rem;
+    }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+    }
+    .memory-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative; overflow: hidden;
+    }
+    .memory-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(155,89,182,0.1));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .memory-card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(255,107,157,0.5); }
+    .memory-card:hover::before { opacity: 1; }
+    .memory-card.open { transform: scale(1.03); border-color: var(--pink); }
+    .mc-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .mc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--pink-light);
+      margin-bottom: 0.5rem;
+    }
+    .mc-preview {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .mc-content {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.75;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, margin-top 0.3s ease;
+    }
+    .memory-card.open .mc-content { max-height: 300px; margin-top: 0.8rem; }
+    .memory-card.open .mc-preview { display: none; }
+    .tap-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* =========================================================
+       PAGE 4 — WHY YOU'RE SPECIAL
+    ========================================================= */
+    #page4 { padding: 4rem 2rem; }
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      max-width: 860px;
+      width: 100%;
+    }
+    .reason-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 1.8rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .reason-card:hover, .reason-card.active {
+      transform: translateY(-10px);
+      border-color: rgba(255,107,157,0.6);
+      box-shadow: 0 20px 60px rgba(255,107,157,0.2);
+    }
+    .rc-emoji { font-size: 2.8rem; margin-bottom: 0.8rem; display: block; }
+    .rc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--pink-light);
+      margin-bottom: 0.5rem;
+    }
+    .rc-body {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .reason-card.active .rc-body { max-height: 200px; }
+
+    /* =========================================================
+       PAGE 5 — PICKUP LINES
+    ========================================================= */
+    #page5 { padding: 4rem 2rem; }
+    .pickup-carousel {
+      max-width: 700px; width: 100%;
+      position: relative; text-align: center;
+    }
+    .pickup-track {
+      overflow: hidden;
+      border-radius: 24px;
+      position: relative;
+    }
+    .pickup-slides { display: flex; transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
+    .pickup-slide {
+      min-width: 100%;
+      padding: 3rem 2.5rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+    }
+    .pickup-emoji { font-size: 3rem; margin-bottom: 1.2rem; display: block; }
+    .pickup-line {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      color: #fff;
+      line-height: 1.5;
+    }
+    .pickup-controls { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+    .pickup-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      color: #fff; font-size: 1.2rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .pickup-btn:hover { background: rgba(255,107,157,0.3); border-color: var(--pink); }
+    .pickup-dots { display: flex; justify-content: center; gap: 8px; margin-top: 1rem; }
+    .pickup-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.3); cursor: pointer;
+      transition: all 0.3s;
+    }
+    .pickup-dot.active { background: var(--pink); transform: scale(1.3); }
+    .pickup-auto-label {
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* =========================================================
+       PAGE 6 — AWARDS
+    ========================================================= */
+    #page6 { padding: 4rem 2rem; }
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+    }
+    .award-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative; overflow: hidden;
+    }
+    .award-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(241,196,15,0.08), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .award-card:hover { transform: translateY(-8px); border-color: rgba(241,196,15,0.5); box-shadow: 0 20px 60px rgba(241,196,15,0.15); }
+    .award-card:hover::after { opacity: 1; }
+    .award-trophy { font-size: 3rem; margin-bottom: 0.8rem; animation: trophyFloat 3s ease-in-out infinite; }
+    @keyframes trophyFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .award-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .award-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+    .award-ribbon {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #e67e22);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.8rem;
+      border-radius: 9999px;
+      margin-top: 0.8rem;
+    }
+
+    /* =========================================================
+       PAGE 7 — MULTIVERSE
+    ========================================================= */
+    #page7 {
+      padding: 4rem 2rem;
+      background: radial-gradient(ellipse at 50% 50%, #020030 0%, #000015 100%);
+    }
+    .galaxy-orbs {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      animation: orbFloat var(--dur, 12s) ease-in-out infinite var(--delay, 0s);
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translate(0, 0); }
+      33% { transform: translate(30px, -20px); }
+      66% { transform: translate(-20px, 30px); }
+    }
+    .universe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+    }
+    .universe-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(155,89,182,0.35);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 2rem;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative; overflow: hidden;
+      text-align: center;
+    }
+    .universe-card:hover { transform: translateY(-8px); border-color: rgba(155,89,182,0.7); box-shadow: 0 20px 60px rgba(155,89,182,0.25); }
+    .uc-icon { font-size: 2.8rem; margin-bottom: 1rem; display: block; }
+    .uc-universe {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 0.5rem;
+    }
+    .uc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .uc-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       PAGE 8 — OPEN WHEN
+    ========================================================= */
+    #page8 { padding: 4rem 2rem; }
+    .open-when-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      max-width: 900px;
+      width: 100%;
+    }
+    .ow-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+    .ow-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(255,107,157,0.2); }
+    .ow-header {
+      padding: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .ow-emoji { font-size: 2rem; }
+    .ow-trigger {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      color: var(--pink-light);
+    }
+    .ow-body {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .ow-card.open .ow-body {
+      max-height: 300px;
+      padding: 1.5rem;
+    }
+    .ow-text {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+    }
+    .ow-arrow {
+      margin-left: auto;
+      font-size: 1rem;
+      transition: transform 0.3s;
+    }
+    .ow-card.open .ow-arrow { transform: rotate(180deg); }
+
+    /* =========================================================
+       PAGE 9 — LETTER
+    ========================================================= */
+    #page9 { padding: 4rem 2rem; }
+    .letter-wrap {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+    }
+    .letter-wrap::before {
+      content: '"';
+      position: absolute; top: 1rem; left: 1.5rem;
+      font-size: 8rem;
+      font-family: 'Playfair Display', serif;
+      color: rgba(255,107,157,0.12);
+      line-height: 1;
+    }
+    .letter-date {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.5rem;
+    }
+    .letter-greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--pink-light);
+      margin-bottom: 1.5rem;
+    }
+    .letter-body {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.08rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 2;
+    }
+    .letter-body p { margin-bottom: 1.2rem; }
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--pink-light);
+      margin-top: 2rem;
+      text-align: right;
+    }
+
+    /* =========================================================
+       PAGE 10 — FINAL SURPRISE
+    ========================================================= */
+    #page10 { text-align: center; position: relative; overflow: hidden; }
+    #fireworks-canvas {
+      position: absolute; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+    .final-content { position: relative; z-index: 2; max-width: 700px; }
+    #typewriter-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: rgba(255,255,255,0.95);
+      line-height: 2.2;
+      min-height: 300px;
+    }
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px; height: 1.2em;
+      background: var(--pink);
+      animation: blink 0.8s ease-in-out infinite;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    .final-from {
+      margin-top: 2rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--pink-light);
+    }
+    .final-hearts { font-size: 2rem; margin-top: 1rem; }
+    .final-hearts span {
+      display: inline-block;
+      animation: heartBounce 1.2s ease-in-out infinite;
+    }
+    .final-hearts span:nth-child(2) { animation-delay: 0.2s; }
+    .final-hearts span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes heartBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .restart-btn {
+      margin-top: 2rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 2rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 9999px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem; cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .restart-btn:hover { border-color: var(--pink); color: var(--pink-light); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .glass-card { padding: 1.5rem; }
+      .letter-wrap { padding: 2rem 1.5rem; }
+      #nav-dots { display: none; }
+      .pickup-slide { padding: 2rem 1.5rem; }
+    }
+
+    /* ===== SCROLL INDICATOR ===== */
+    .scroll-indicator {
+      position: absolute; bottom: 1.8rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: scrollBob 2s ease-in-out infinite;
+    }
+    @keyframes scrollBob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* ===== SPARKLE DIVIDERS ===== */
+    .sparkle-div {
+      text-align: center;
+      font-size: 1.2rem;
+      margin: 1rem 0;
+      opacity: 0.5;
+    }
+
+    /* ===== GRADIENT TEXT UTILITY ===== */
+    .grad-pink {
+      background: linear-gradient(135deg, var(--pink-light), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-gold {
+      background: linear-gradient(135deg, var(--gold), #e67e22);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-heart">💖</div>
+  <div class="loader-text">Preparing something special for Radha…</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- PARTICLES CANVAS -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- MUSIC TOGGLE -->
+<button id="music-btn" title="Toggle music" aria-label="Toggle background music">🎵</button>
+
+<!-- NAV DOTS -->
+<nav id="nav-dots" aria-label="Page navigation">
+  <div class="dot active" data-page="1" title="Welcome"></div>
+  <div class="dot" data-page="2" title="Our Story"></div>
+  <div class="dot" data-page="3" title="Memory Vault"></div>
+  <div class="dot" data-page="4" title="Why You're Special"></div>
+  <div class="dot" data-page="5" title="Bestie Lines"></div>
+  <div class="dot" data-page="6" title="Awards"></div>
+  <div class="dot" data-page="7" title="Multiverse"></div>
+  <div class="dot" data-page="8" title="Open When"></div>
+  <div class="dot" data-page="9" title="Letter"></div>
+  <div class="dot" data-page="10" title="Final Surprise"></div>
+</nav>
+
+<!-- ===================== PAGE 1: WELCOME ===================== -->
+<section class="page" id="page1">
+  <div class="stars-bg" id="stars-container"></div>
+  <div class="float-hearts" id="hearts-container"></div>
+  <div style="position:relative;z-index:2;text-align:center;max-width:700px;">
+    <div class="p1-badge reveal">✨ June 8 · Best Friends Day ✨</div>
+    <h1 class="reveal">Happy Best Friends Day,<br/>Radha ❤️</h1>
+    <p class="p1-sub reveal">A special place on the internet — built for someone who deserves the whole world. This one's just for you.</p>
+    <a href="#page2" class="enter-btn reveal">
+      Enter this world <span>→</span>
+    </a>
+    <div class="p1-tagline reveal">
+      "Some friendships are written in the stars." ✨
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>scroll</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ===================== PAGE 2: OUR STORY ===================== -->
+<section class="page" id="page2">
+  <div class="story-container">
+    <div class="story-header reveal">
+      <div class="section-label">Chapter One</div>
+      <h2>Our Story 📖</h2>
+      <p style="font-family:'Crimson Text',serif;font-size:1.05rem;color:rgba(255,255,255,0.55);margin-top:0.8rem;">
+        How a stranger became someone irreplaceable…
+      </p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-icon">🌱</div>
+        <div class="tl-title">The Beginning</div>
+        <div class="tl-text">
+          It started quietly. No grand entrance, no dramatic moment — just two people who somehow found their way into each other's world. You were just someone I knew. And then, you became someone I couldn't imagine not knowing.
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-icon">💬</div>
+        <div class="tl-title">The First Real Conversations</div>
+        <div class="tl-text">
+          Those random texts. Those "hey, you awake?" messages at midnight. Those conversations that started about nothing and ended about everything. That's when I knew — this was different. This was real.
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-icon">😂</div>
+        <div class="tl-title">When Laughter Became Our Language</div>
+        <div class="tl-text">
+          We laughed at the most ridiculous things. The kind of laughter that makes your stomach hurt and your eyes water. No one makes me laugh the way you do, Radha — effortlessly, completely, genuinely.
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-icon">🤝</div>
+        <div class="tl-title">When It Got Real</div>
+        <div class="tl-text">
+          There came a moment — maybe you don't even remember it — when I realized you weren't just fun to be around. You were safe. I could tell you things. I could be quiet with you. You just… got it.
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-icon">⭐</div>
+        <div class="tl-title">Now & Forever</div>
+        <div class="tl-text">
+          Here we are. A friendship built on honesty, laughter, bad jokes, deep conversations, and a thousand tiny moments that added up to something beautiful. Radha, you are not just a chapter in my story — you're one of the best ones.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 3: MEMORY VAULT ===================== -->
+<section class="page" id="page3">
+  <div style="max-width:900px;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="section-label reveal">Page Three</div>
+    <h2 class="page-title reveal">Memory Vault 🗝️</h2>
+    <p class="page-sub reveal">Click a card to open a memory ✨</p>
+    <div class="tap-hint reveal">Tap each card to unlock the memory inside</div>
+    <div class="memory-grid">
+      <div class="memory-card reveal" onclick="toggleMemory(this)">
+        <div class="mc-icon">😂</div>
+        <div class="mc-title">Funniest Moments</div>
+        <div class="mc-preview">Tap to unlock this memory…</div>
+        <div class="mc-content">
+          There are moments that live rent-free in my head because they were just *that* funny. The ridiculous things we said, the jokes that made no sense to anyone else but us, the times we started laughing and couldn't stop even when we tried. Those moments? Unforgettable. Absolutely, uncontrollably unforgettable.
+        </div>
+      </div>
+      <div class="memory-card reveal" onclick="toggleMemory(this)">
+        <div class="mc-icon">🌙</div>
+        <div class="mc-title">Random Late Conversations</div>
+        <div class="mc-preview">Tap to unlock this memory…</div>
+        <div class="mc-content">
+          You know those conversations that weren't planned? The ones that just happened — late at night, out of nowhere — and ended up being the most real ones? We talked about life, about dreams, about nothing, about everything. I always felt more like myself after talking to you.
+        </div>
+      </div>
+      <div class="memory-card reveal" onclick="toggleMemory(this)">
+        <div class="mc-icon">🌟</div>
+        <div class="mc-title">Unforgettable Days</div>
+        <div class="mc-preview">Tap to unlock this memory…</div>
+        <div class="mc-content">
+          There are ordinary days and there are Radha days. The ones where nothing went as planned but everything turned out somehow perfect. The days that felt golden. The kind that no photo could do justice to — because the feeling lived deeper than a picture could capture.
+        </div>
+      </div>
+      <div class="memory-card reveal" onclick="toggleMemory(this)">
+        <div class="mc-icon">🎭</div>
+        <div class="mc-title">The Little Things</div>
+        <div class="mc-preview">Tap to unlock this memory…</div>
+        <div class="mc-content">
+          It's the small things I remember most. The random memes you sent at 2 AM. The "good morning" texts that made ordinary days feel special. The way you noticed when something was off without me saying a word. Those little things — Radha — are actually the biggest things.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 4: WHY YOU'RE SPECIAL ===================== -->
+<section class="page" id="page4">
+  <div style="max-width:860px;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="section-label reveal">Page Four</div>
+    <h2 class="page-title reveal">Why You're Special 💫</h2>
+    <p class="page-sub reveal">Click each card to read more ✨</p>
+    <div class="reasons-grid">
+      <div class="reason-card reveal" onclick="toggleReason(this)">
+        <span class="rc-emoji">🌸</span>
+        <div class="rc-title">Endlessly Kind</div>
+        <div class="rc-body">Your kindness isn't performative — it's just who you are. You give without measuring. You care without keeping score. The world is genuinely warmer because you're in it, Radha.</div>
+      </div>
+      <div class="reason-card reveal" onclick="toggleReason(this)">
+        <span class="rc-emoji">🛡️</span>
+        <div class="rc-title">Always Supportive</div>
+        <div class="rc-body">When everything felt uncertain, you were certain. You showed up for me in ways I didn't even know I needed. You're the kind of support that doesn't wait to be asked — it just arrives.</div>
+      </div>
+      <div class="reason-card reveal" onclick="toggleReason(this)">
+        <span class="rc-emoji">😄</span>
+        <div class="rc-title">Genuinely Funny</div>
+        <div class="rc-body">Not the try-hard kind of funny. The effortless, perfectly-timed kind that catches you off guard and makes you laugh harder than you expected. You have a gift, honestly.</div>
+      </div>
+      <div class="reason-card reveal" onclick="toggleReason(this)">
+        <span class="rc-emoji">💜</span>
+        <div class="rc-title">Deeply Caring</div>
+        <div class="rc-body">You remember the little things I mention and ask about them later. You check in when you sense something's wrong. You make people feel seen — truly seen. That's rare and precious.</div>
+      </div>
+      <div class="reason-card reveal" onclick="toggleReason(this)">
+        <span class="rc-emoji">☀️</span>
+        <div class="rc-title">Unshakably Positive</div>
+        <div class="rc-body">Even on the days when everything feels heavy, your energy somehow lifts the room. You don't just carry sunshine — you share it. Being around you genuinely makes hard days feel lighter.</div>
+      </div>
+      <div class="reason-card reveal" onclick="toggleReason(this)">
+        <span class="rc-emoji">✨</span>
+        <div class="rc-title">One of a Kind</div>
+        <div class="rc-body">There is no one quite like you, Radha. Your humor, your heart, your perspective — it's all uniquely, beautifully you. I would not trade this friendship for anything in any universe.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 5: PICKUP LINES ===================== -->
+<section class="page" id="page5">
+  <div style="max-width:700px;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="section-label reveal">Page Five</div>
+    <h2 class="page-title reveal">Bestie Pickup Lines 💌</h2>
+    <p class="page-sub reveal">Just being smooth 😄 — Swipe or click through!</p>
+    <div class="pickup-carousel reveal">
+      <div class="pickup-track">
+        <div class="pickup-slides" id="pickup-slides">
+          <div class="pickup-slide">
+            <span class="pickup-emoji">🌅</span>
+            <div class="pickup-line">"Are you a sunrise? Because every single day feels brighter the moment you show up."</div>
+          </div>
+          <div class="pickup-slide">
+            <span class="pickup-emoji">👑</span>
+            <div class="pickup-line">"If friendship had a queen, it would be you — crown, throne, and all."</div>
+          </div>
+          <div class="pickup-slide">
+            <span class="pickup-emoji">⭐</span>
+            <div class="pickup-line">"You must be made of stars, because you light up every room you walk into."</div>
+          </div>
+          <div class="pickup-slide">
+            <span class="pickup-emoji">🌟</span>
+            <div class="pickup-line">"You are proof — living, breathing proof — that genuinely good people still exist."</div>
+          </div>
+          <div class="pickup-slide">
+            <span class="pickup-emoji">📱</span>
+            <div class="pickup-line">"My favorite notification is a message from you. And that's not even close."</div>
+          </div>
+          <div class="pickup-slide">
+            <span class="pickup-emoji">🎵</span>
+            <div class="pickup-line">"You must be a perfect playlist — I never get tired of your vibe. Not even a little."</div>
+          </div>
+          <div class="pickup-slide">
+            <span class="pickup-emoji">🌈</span>
+            <div class="pickup-line">"If friendship had a face, it would look exactly like Radha. No debate."</div>
+          </div>
+          <div class="pickup-slide">
+            <span class="pickup-emoji">🪄</span>
+            <div class="pickup-line">"Are you a magician? Because every time you're around, my whole day turns into something better."</div>
+          </div>
+        </div>
+      </div>
+      <div class="pickup-controls">
+        <button class="pickup-btn" onclick="changeSlide(-1)" id="pickup-prev" aria-label="Previous">←</button>
+        <button class="pickup-btn" onclick="changeSlide(1)" id="pickup-next" aria-label="Next">→</button>
+      </div>
+      <div class="pickup-dots" id="pickup-dots"></div>
+      <div class="pickup-auto-label">✨ Auto-playing · Click arrows to browse</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 6: AWARDS ===================== -->
+<section class="page" id="page6">
+  <div style="max-width:900px;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="section-label reveal">Page Six</div>
+    <h2 class="page-title reveal">Friendship Awards 🏆</h2>
+    <p class="page-sub reveal">Official awards, presented with love from Sumith 🎖️</p>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-trophy">🏆</div>
+        <div class="award-title">Best Listener</div>
+        <div class="award-desc">Awarded for never getting tired of my voice, my rants, or my absolutely endless thoughts at 2 AM.</div>
+        <div class="award-ribbon">Gold Standard</div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-trophy">🌟</div>
+        <div class="award-title">Mood Fixer</div>
+        <div class="award-desc">For turning bad days into better ones with just a message, a meme, or your signature laugh energy.</div>
+        <div class="award-ribbon">Certified Magic</div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-trophy">📸</div>
+        <div class="award-title">Memory Maker</div>
+        <div class="award-desc">For creating moments I'll still be smiling about years from now. Each one irreplaceable.</div>
+        <div class="award-ribbon">Collector's Edition</div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-trophy">💬</div>
+        <div class="award-title">Queen of Random Conversations</div>
+        <div class="award-desc">For starting chats at any hour, on any topic, and somehow making all of them absolutely unforgettable.</div>
+        <div class="award-ribbon">Hall of Fame</div>
+      </div>
+      <div class="award-card reveal" style="grid-column: 1/-1;">
+        <div class="award-trophy" style="font-size:4rem;">🎗️</div>
+        <div class="award-title" style="font-size:1.3rem;">Lifetime Friendship Achievement Award</div>
+        <div class="award-desc" style="font-size:1rem;max-width:500px;margin:0 auto;">This award goes to Radha — for showing up consistently, caring deeply, laughing loudly, and being exactly the kind of friend that makes a person feel truly lucky to be alive at the same time as you.</div>
+        <div class="award-ribbon" style="font-size:0.75rem;padding:0.3rem 1.2rem;margin-top:1rem;">Presented with infinite love — Sumith</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 7: MULTIVERSE ===================== -->
+<section class="page" id="page7">
+  <div class="galaxy-orbs">
+    <div class="orb" style="width:400px;height:400px;background:#9b59b6;top:-10%;left:-10%;--dur:15s;--delay:0s;"></div>
+    <div class="orb" style="width:300px;height:300px;background:#3498db;bottom:-5%;right:-5%;--dur:12s;--delay:3s;"></div>
+    <div class="orb" style="width:200px;height:200px;background:#e91e8c;top:40%;left:40%;--dur:18s;--delay:1s;"></div>
+  </div>
+  <div style="max-width:900px;width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;">
+    <div class="section-label reveal">Page Seven</div>
+    <h2 class="page-title reveal">The Multiverse of Friendship 🌌</h2>
+    <p class="page-sub reveal">In every universe, across every version of reality — we're still friends.</p>
+    <div class="universe-grid">
+      <div class="universe-card reveal">
+        <span class="uc-icon">🚀</span>
+        <div class="uc-universe">Universe 001 · Sci-Fi</div>
+        <div class="uc-title">Astronauts in Space</div>
+        <div class="uc-desc">We're co-commanders of a starship, debating which constellation is the prettiest while mapping new galaxies.</div>
+      </div>
+      <div class="universe-card reveal">
+        <span class="uc-icon">☕</span>
+        <div class="uc-universe">Universe 042 · Cozy</div>
+        <div class="uc-title">Café Co-owners</div>
+        <div class="uc-desc">We run a tiny café. You handle the vibe and the playlists. I handle… also the vibe. The coffee mostly makes itself.</div>
+      </div>
+      <div class="universe-card reveal">
+        <span class="uc-icon">🗺️</span>
+        <div class="uc-universe">Universe 108 · Adventure</div>
+        <div class="uc-title">World Explorers</div>
+        <div class="uc-desc">Backpacks and no plan. We've seen sunrises on seven continents. Still arguing about where to eat dinner.</div>
+      </div>
+      <div class="universe-card reveal">
+        <span class="uc-icon">📚</span>
+        <div class="uc-universe">Universe 237 · Bookish</div>
+        <div class="uc-title">Authors & Storytellers</div>
+        <div class="uc-desc">We co-write bestsellers. Every character is inspired by each other. Our books always have a dedicated friendship arc.</div>
+      </div>
+      <div class="universe-card reveal">
+        <span class="uc-icon">🎸</span>
+        <div class="uc-universe">Universe 404 · Music</div>
+        <div class="uc-title">Bandmates Forever</div>
+        <div class="uc-desc">We formed a band. Critics don't understand us. But every sold-out show is just us and the audience feeling something real.</div>
+      </div>
+      <div class="universe-card reveal">
+        <span class="uc-icon">🌟</span>
+        <div class="uc-universe">Universe ∞ · This One</div>
+        <div class="uc-title">Best Friends, Right Here</div>
+        <div class="uc-desc">And in this universe — the real one — we found each other anyway. And that is the most incredible plot twist of all.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 8: OPEN WHEN ===================== -->
+<section class="page" id="page8">
+  <div style="max-width:900px;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="section-label reveal">Page Eight</div>
+    <h2 class="page-title reveal">Open When… 💌</h2>
+    <p class="page-sub reveal">Little letters for every kind of moment. Just for you, Radha.</p>
+    <div class="open-when-grid">
+      <div class="ow-card reveal" onclick="toggleOW(this)">
+        <div class="ow-header">
+          <span class="ow-emoji">😢</span>
+          <span class="ow-trigger">Open when you're sad…</span>
+          <span class="ow-arrow">▼</span>
+        </div>
+        <div class="ow-body">
+          <div class="ow-text">Hey. Take a breath. Whatever you're carrying right now — it's heavy, I know. But Radha, you are so much stronger than this moment feels. You've survived 100% of your hardest days so far. Let yourself feel it, then let it pass. I'm here. Always. And this storm? It doesn't last forever.</div>
+        </div>
+      </div>
+      <div class="ow-card reveal" onclick="toggleOW(this)">
+        <div class="ow-header">
+          <span class="ow-emoji">😊</span>
+          <span class="ow-trigger">Open when you're happy…</span>
+          <span class="ow-arrow">▼</span>
+        </div>
+        <div class="ow-body">
+          <div class="ow-text">YES! This makes me so happy. Whatever is making you smile right now — hold onto it. Celebrate it. You deserve every single ounce of this happiness. Go be the queen you are. I'm cheering for you from wherever I am 🎉</div>
+        </div>
+      </div>
+      <div class="ow-card reveal" onclick="toggleOW(this)">
+        <div class="ow-header">
+          <span class="ow-emoji">🤔</span>
+          <span class="ow-trigger">Open when you doubt yourself…</span>
+          <span class="ow-arrow">▼</span>
+        </div>
+        <div class="ow-body">
+          <div class="ow-text">Stop. I need you to hear this: you are capable of more than you think. The version of you I see is brilliant, funny, kind, and real. Self-doubt is just fear wearing a suit. And fear is not the truth. You — the actual, real you — is enough. More than enough. Way more.</div>
+        </div>
+      </div>
+      <div class="ow-card reveal" onclick="toggleOW(this)">
+        <div class="ow-header">
+          <span class="ow-emoji">⚡</span>
+          <span class="ow-trigger">Open when you need motivation…</span>
+          <span class="ow-arrow">▼</span>
+        </div>
+        <div class="ow-body">
+          <div class="ow-text">Get up. Seriously — get up. Not because the world is waiting, but because YOU are. You have a version of yourself that's still being written, and it's going to be extraordinary. One step. One moment. Start there. I believe in you more than you know.</div>
+        </div>
+      </div>
+      <div class="ow-card reveal" onclick="toggleOW(this)">
+        <div class="ow-header">
+          <span class="ow-emoji">💬</span>
+          <span class="ow-trigger">Open when you miss our conversations…</span>
+          <span class="ow-arrow">▼</span>
+        </div>
+        <div class="ow-body">
+          <div class="ow-text">I miss them too. The ones that went nowhere and everywhere at the same time. The silly ones. The deep ones. The ones where we said too much and weren't sorry about it. You know what to do — just text me. I'll always make time for a conversation with you.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 9: LETTER ===================== -->
+<section class="page" id="page9">
+  <div style="max-width:700px;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="section-label reveal">Page Nine</div>
+    <h2 class="page-title reveal">A Letter to Radha 💌</h2>
+    <div class="letter-wrap reveal" style="margin-top:1.5rem;">
+      <div class="letter-date">June 8, 2026 · Best Friends Day</div>
+      <div class="letter-greeting">Dear Radha,</div>
+      <div class="letter-body">
+        <p>I've been trying to find the right words for a while now, and I'm not sure I'll ever find the perfect ones — but here's my honest attempt.</p>
+        <p>Thank you. For being you. For showing up. For the conversations that stretched past midnight, for the laughter that came out of nowhere, and for the kind of care that doesn't need to announce itself — it just arrives.</p>
+        <p>You make life feel lighter without even trying. The way you listen, the way you understand without needing explanations, the way you somehow know exactly what to say — that's a gift, Radha. A real, rare gift.</p>
+        <p>There are people you meet and forget. And then there are people who quietly become part of how you see the world. You're the second kind. You've changed the way I think about friendship — what it means to be there for someone, what it feels like to be truly seen.</p>
+        <p>I hope you know how much you matter. Not just to me, but to the world you walk through every day. You make things better. You make people better. And I am so grateful to be one of those people.</p>
+        <p>On this Best Friends Day, I just want to say — I choose you. Every version. Every season. Every timeline.</p>
+      </div>
+      <div class="letter-sign">With all the love in the world,<br/>— Sumith 💜</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 10: FINAL SURPRISE ===================== -->
+<section class="page" id="page10">
+  <canvas id="fireworks-canvas"></canvas>
+  <div class="final-content reveal">
+    <div class="section-label" style="text-align:center;">The Grand Finale ✨</div>
+    <div id="typewriter-text"></div>
+    <div class="final-hearts">
+      <span>💖</span><span>💜</span><span>✨</span>
+    </div>
+    <button class="restart-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      ↑ Read again from the beginning
+    </button>
+  </div>
+</section>
+
+<script>
+// ===========================
+// LOADER
+// ===========================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    initParticles();
+    initStars();
+    initFloatingHearts();
+    initPickupCarousel();
+    initScrollReveal();
+    initNavDots();
+    checkPage10();
+  }, 2800);
+});
+
+// ===========================
+// PARTICLES
+// ===========================
+function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  const particles = [];
+  const count = Math.min(80, Math.floor(W * H / 15000));
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 2 + 0.5,
+      dx: (Math.random() - 0.5) * 0.3,
+      dy: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.6 + 0.2,
+      color: ['#ff6b9d','#c39bd3','#f9e79f','#ffffff'][Math.floor(Math.random()*4)]
+    });
+  }
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > W) p.dx *= -1;
+      if (p.y < 0 || p.y > H) p.dy *= -1;
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+  animate();
+  window.addEventListener('resize', () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  });
+}
+
+// ===========================
+// STARS
+// ===========================
+function initStars() {
+  const container = document.getElementById('stars-container');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;
+      --dur:${Math.random()*3+2}s;--delay:${Math.random()*4}s;
+    `;
+    container.appendChild(star);
+  }
+}
+
+// ===========================
+// FLOATING HEARTS
+// ===========================
+function initFloatingHearts() {
+  const container = document.getElementById('hearts-container');
+  const emojis = ['💖','💜','✨','💫','🌸','⭐','💕','🌟'];
+  for (let i = 0; i < 15; i++) {
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.cssText = `
+      left:${Math.random()*100}%;
+      --fs:${Math.random()*1.5+0.8}rem;
+      --dur:${Math.random()*6+6}s;
+      --delay:${Math.random()*8}s;
+    `;
+    container.appendChild(h);
+  }
+}
+
+// ===========================
+// MEMORY & REASON CARDS
+// ===========================
+function toggleMemory(card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.memory-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+function toggleReason(card) {
+  const wasOpen = card.classList.contains('active');
+  document.querySelectorAll('.reason-card').forEach(c => c.classList.remove('active'));
+  if (!wasOpen) card.classList.add('active');
+}
+function toggleOW(card) {
+  card.classList.toggle('open');
+}
+
+// ===========================
+// PICKUP CAROUSEL
+// ===========================
+let currentSlide = 0;
+let autoSlideInterval;
+const totalSlides = 8;
+
+function initPickupCarousel() {
+  const dotsContainer = document.getElementById('pickup-dots');
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'pickup-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(d);
+  }
+  startAutoSlide();
+}
+
+function goToSlide(n) {
+  currentSlide = (n + totalSlides) % totalSlides;
+  document.getElementById('pickup-slides').style.transform = `translateX(-${currentSlide * 100}%)`;
+  document.querySelectorAll('.pickup-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+  });
+}
+
+function changeSlide(dir) {
+  clearInterval(autoSlideInterval);
+  goToSlide(currentSlide + dir);
+  startAutoSlide();
+}
+
+function startAutoSlide() {
+  autoSlideInterval = setInterval(() => goToSlide(currentSlide + 1), 3500);
+}
+
+// ===========================
+// SCROLL REVEAL
+// ===========================
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ===========================
+// NAV DOTS
+// ===========================
+function initNavDots() {
+  const pages = document.querySelectorAll('.page');
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const pg = dot.dataset.page;
+      document.getElementById('page' + pg).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id.replace('page', '');
+        dots.forEach(d => d.classList.toggle('active', d.dataset.page === id));
+        if (id === '10') startTypewriter();
+      }
+    });
+  }, { threshold: 0.5 });
+  pages.forEach(p => obs.observe(p));
+}
+
+// ===========================
+// MUSIC TOGGLE (Visual only — no autoplay)
+// ===========================
+let musicOn = false;
+document.getElementById('music-btn').addEventListener('click', () => {
+  musicOn = !musicOn;
+  document.getElementById('music-btn').textContent = musicOn ? '🔊' : '🎵';
+  // Note: actual audio would require a hosted file. Visual toggle provided.
+});
+
+// ===========================
+// FIREWORKS
+// ===========================
+let fireworksStarted = false;
+function checkPage10() {}
+
+function startFireworks() {
+  if (fireworksStarted) return;
+  fireworksStarted = true;
+  const canvas = document.getElementById('fireworks-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.parentElement.offsetWidth;
+  canvas.height = canvas.parentElement.offsetHeight;
+
+  const fireworks = [];
+  const particles2 = [];
+
+  class Firework {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height;
+      this.tx = Math.random() * canvas.width;
+      this.ty = Math.random() * canvas.height * 0.6;
+      this.speed = Math.random() * 3 + 4;
+      const angle = Math.atan2(this.ty - this.y, this.tx - this.x);
+      this.vx = Math.cos(angle) * this.speed;
+      this.vy = Math.sin(angle) * this.speed;
+      this.color = `hsl(${Math.random()*360},90%,70%)`;
+      this.done = false;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (Math.abs(this.x - this.tx) < 5 && Math.abs(this.y - this.ty) < 5) {
+        this.done = true;
+        for (let i = 0; i < 60; i++) particles2.push(new Particle2(this.x, this.y, this.color));
+      }
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+
+  class Particle2 {
+    constructor(x, y, color) {
+      this.x = x; this.y = y;
+      this.vx = (Math.random() - 0.5) * 8;
+      this.vy = (Math.random() - 0.5) * 8;
+      this.alpha = 1;
+      this.color = color;
+      this.decay = Math.random() * 0.02 + 0.01;
+      this.r = Math.random() * 3 + 1;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      this.vy += 0.1;
+      this.alpha -= this.decay;
+    }
+    draw() {
+      ctx.globalAlpha = this.alpha;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+
+  let lastFW = 0;
+  function loop(ts) {
+    ctx.fillStyle = 'rgba(13,1,24,0.2)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (ts - lastFW > 700) { fireworks.push(new Firework()); lastFW = ts; }
+    fireworks.forEach((f, i) => { f.update(); f.draw(); if (f.done) fireworks.splice(i, 1); });
+    particles2.forEach((p, i) => { p.update(); p.draw(); if (p.alpha <= 0) particles2.splice(i, 1); });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+// ===========================
+// TYPEWRITER
+// ===========================
+let typewriterDone = false;
+function startTypewriter() {
+  if (typewriterDone) return;
+  typewriterDone = true;
+  startFireworks();
+
+  const lines = [
+    "Some people become memories.",
+    "Some become stories.",
+    "Some become home.",
+    "",
+    "Radha,",
+    "Thank you for being one of the most",
+    "beautiful chapters of my life.",
+    "",
+    "You are not just a friend —",
+    "you are a rare blessing.",
+    "A piece of magic in human form.",
+    "",
+    "Happy Best Friends Day ❤️",
+    "",
+    "— Sumith"
+  ];
+
+  const el = document.getElementById('typewriter-text');
+  el.innerHTML = '';
+  let lineIdx = 0, charIdx = 0;
+  let cursor = document.createElement('span');
+  cursor.className = 'typewriter-cursor';
+
+  const colors = {
+    0: '#fff', 1: '#fff', 2: '#fff',
+    4: '#ffb3d0', 5: 'rgba(255,255,255,0.85)', 6: 'rgba(255,255,255,0.85)',
+    8: 'rgba(255,255,255,0.85)', 9: '#f9e79f', 10: '#f9e79f',
+    12: '#ff6b9d', 14: '#c39bd3'
+  };
+
+  const lineEls = lines.map((line, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = `min-height:1.5em;color:${colors[i]||'rgba(255,255,255,0.8)'};`;
+    el.appendChild(div);
+    return div;
+  });
+  el.appendChild(cursor);
+
+  function type() {
+    if (lineIdx >= lines.length) { cursor.remove(); return; }
+    const line = lines[lineIdx];
+    if (charIdx < line.length) {
+      lineEls[lineIdx].textContent += line[charIdx];
+      charIdx++;
+      setTimeout(type, line === '' ? 0 : 55 + Math.random() * 40);
+    } else {
+      lineIdx++; charIdx = 0;
+      setTimeout(type, line === '' ? 150 : 300);
+    }
+  }
+  setTimeout(type, 800);
+}
+
+// Trigger typewriter when page10 is visible
+const page10 = document.getElementById('page10');
+const twObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) startTypewriter();
+}, { threshold: 0.4 });
+twObs.observe(page10);
+</script>
+</body>
+</html>
